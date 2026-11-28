@@ -5,6 +5,7 @@ test-results/
 *.log
 data/
 packages/
+dist/
 .idea/
 *.iml
 .vscode/

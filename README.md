@@ -21,7 +21,8 @@ The script compiles the sources with `--release 17 -Xlint:all`, creates the runn
 copies the H2 driver to `dist\lib\` and runs all four test suites. Use `-SkipTests` to build only.
 It uses `JAVA_HOME` if set, otherwise the `javac` on PATH.
 
-Ready-built JARs are already in `dist\`. They can be started from PowerShell or by double-clicking:
+The build creates runnable JARs in `dist\`. After building, start them from PowerShell or by
+double-clicking:
 
 ```powershell
 # Draw server with its window: TCP port 6060, a draw every 60 seconds (both optional)
@@ -70,7 +71,7 @@ without Java (`packages\DrawOffice-desk-windows.zip`).
    a letter; passwords are 8–64 characters with at least one letter and one digit.
 3. **Overview** shows the current draw, countdown, jackpot, tickets sold, desks online, the latest
    result, recent tickets and a live activity feed.
-4. **Buy tickets**: choose 6 numbers from 1–40 and buy (20 points), or buy 1–5 quick pick tickets
+4. **Buy tickets**: choose 6 numbers from 1–40 and buy (20 points), or buy 1–100 quick pick tickets
    with random unsold combinations.
 5. **My tickets**, **Statement** and **Draw results** show the stored history.
 

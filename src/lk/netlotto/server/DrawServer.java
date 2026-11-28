@@ -25,7 +25,7 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * NetLotto Draw Office server...........186.............179................198
+ * NetLotto Draw Office server.
  *
  * <p>Threads: the main thread reads operator commands; an acceptor thread takes TCP connections;
  * every desk gets a reader and a writer thread from two fixed pools (at most {@link Rules#MAX_SESSIONS}
@@ -183,7 +183,7 @@ public final class DrawServer implements DrawOffice.Hub {
         office.start();
         beacon = new Beacon(port, this::online);
         beacon.start();
-        Thread acceptor = new Thread(this::acceptLoop, "acceptor"); //  Desks accept.........................................
+        Thread acceptor = new Thread(this::acceptLoop, "acceptor");
         acceptor.setDaemon(true);
         acceptor.start();
         Log.info("NetLotto Draw Office listening on TCP " + port + ", beacon on UDP " + Rules.BEACON_PORT + ".");
@@ -477,29 +477,3 @@ public final class DrawServer implements DrawOffice.Hub {
         };
     }
 }
-
-
-
-// 186. acceptor - DrawServer.java:186 (runs acceptLoop line 195) - Accepts new TCP desk connections.
-
-// 48. desk-reader - DrawServer.java:48 (started line 206, runs Session.java:70) - Reads and handles requests from one desk.
-// 49. desk-writer - DrawServer.java:49 (started line 285, runs Session.java:98) - Sends replies and live events to one desk.
-
-// 58. draw-clock - DrawOffice.java:58 (executor line 57, runDraw line 216) - Runs the countdown and the draws.// 5. beacon - Beacon.java:47 (runs run line 60) - Announces the server over UDP every 2 seconds.// 6. shutdown - DrawServer.java:103 - Closes the server cleanly on exit.
-
-// 85. server-reader - Link.java:85 (runs readLoop line 163) - Receives replies and events from the server.
-
-// 72. heartbeat - Link.java:72 (executor line 71) - Sends PING to the server every 10 seconds.
-
-// 51. beacon-listener - BeaconListener.java:51 (runs run line 70) - Listens for UDP beacons to find servers.
-// 47. beacon - Beacon.java:47 (runs run line 60) - Announces the server over UDP every 2 seconds.
-
-// 310. sign-in - SignInView.java:310 (name "sign-in" at line 339) - Connects and signs in without freezing the GUI.
-// 103. shutdown - DrawServer.java:103 - Closes the server cleanly on exit.
-
-// 19. main (desk) - DeskApp.java:19 - Starts the desk program.
-// 69. main (server) - DrawServer.java:69 (console line 358) - Starts the server and reads console commands.
-
-//114. EDT (server) - DrawServer.java:114 - Draws the server window.
-// 28. EDT (desk) - DeskApp.java:28 - Draws the desk GUI and handles clicks.
-
